@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>外贸独立站 GEO 检测器 · 贺去病 AI 咨询</title>
+<meta name="description" content="检查英文产品页能否回答采购问题，逐条查看证据和修改建议。">
+<style>
+:root{--a:#13695d}
+*{box-sizing:border-box}
+:root{--ink:#122938;--muted:#51616b;--line:#d1d9db}
+body{margin:0;background:#f7f6f1;color:var(--ink);font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{width:min(1140px,91%);margin:auto}
+header{background:var(--ink);color:white;padding:18px 0}
+header .wrap,.headline,.actions,.bar,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+strong{font-size:20px}
+strong:before{content:"";display:inline-block;width:6px;border-inline:5px solid #edbc87;height:19px;transform:skew(-18deg);vertical-align:-2px;margin:0 14px 0 4px}
+small{font:600 13px/1.5 Menlo,monospace;letter-spacing:.05em;color:var(--a)}
+header small{color:#f3d4ab;text-transform:uppercase;font-weight:400;letter-spacing:.13em}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:700;line-height:1.32}
+h1{font-size:clamp(30px,4.4vw,55px);margin-bottom:12px}
+h2{font-size:23px}
+h3{font-size:14px;color:var(--a);margin:3px 0 -8px}
+.headline{padding:38px 0 26px}
+p{color:var(--muted)}
+a{color:var(--a);font-weight:600;text-underline-offset:5px}
+a:hover{color:#80391d}
+button,select,input,textarea,.file{font:inherit;color:var(--ink);border:1px solid #b5c3c8;border-radius:3px;min-width:0;max-width:100%;padding:9px 13px;background:white}
+button,select,.file{cursor:pointer}
+button:hover,.file:hover{border-color:var(--a);color:var(--a)}
+button.primary{background:var(--a);border-color:var(--a);color:white}
+button.primary:hover{filter:brightness(.87)}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #4288cb;outline-offset:3px}
+.bar{padding:20px;background:var(--ink);font-size:15px}
+.bar input{flex:1;min-width:150px}
+.bar label{color:white}
+.bar select{margin-left:8px}
+#count{color:var(--a);font-size:15px;font-weight:600;margin:19px 0}
+#results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article,#pilot{display:flex;flex-direction:column;gap:13px;align-items:flex-start;background:white;border:1px solid var(--line);padding:25px;overflow-wrap:anywhere;min-width:0}
+article{border-top:3px solid var(--a)}
+article h2{width:100%}
+article b,#pilot b{font-weight:550;font-size:15px;display:block}
+article .actions,article>button{margin-top:auto}
+.actions{width:100%;font-size:15px}
+article .actions{border-top:1px solid var(--line);padding-top:16px}
+#pilot{margin-bottom:18px;gap:6px}
+.hint,footer{font-size:14px;color:var(--muted)}
+.hint{margin-top:15px}
+footer{padding:26px 0 34px;margin-top:34px;border-top:1px solid var(--line)}
+textarea{width:100%;resize:vertical}
+article label{display:flex;width:100%;gap:10px;justify-content:space-between;align-items:center;font-size:15px}
+article label select{padding:4px 7px}
+article>a{font-size:20px}
+.ok,.warn{font:600 13px/1.5 sans-serif;float:right;color:#056450;background:#e0f2eb;padding:4px 9px}
+.warn{background:#fff0d7;color:#884311}
+#source{font:14px/1.5 Menlo,monospace;margin:15px 0 8px;min-height:115px}
+@media(max-width:760px){#results{grid-template-columns:1fr}header small{display:none}.headline{padding:24px 0 20px}.bar{gap:10px;padding:14px;justify-content:flex-start}.bar input{flex-basis:100%}article,#pilot{padding:18px}.bar select{margin-left:0}h2{font-size:21px}.actions{gap:8px}.headline a,button,.file{font-size:14px}.actions button{padding:9px}.bar label{display:grid;gap:4px}.bar button{align-self:flex-end}}
+</style>
+<header><div class="wrap"><strong>贺去病 AI 咨询</strong><small>Export GEO Checker　 /　01</small></div></header>
+<main class="wrap"><div class="headline"><div><h1>外贸独立站 GEO 检测器</h1><p>检查英文产品页能否回答采购问题，逐条查看证据和修改建议。</p></div><a href="https://blog.hequbing.com/post?slug=shenzhen-manufacturing-geo-quote&utm_source=github&utm_medium=referral&utm_campaign=export-geo-checker&utm_content=app" target="_blank" rel="noopener">GEO 服务与验收 ↗</a></div>
+<noscript>请在浏览器启用 JavaScript。</noscript>
+<div class="bar"><input id="url" type="url" aria-label="产品页网址" placeholder="https://example.com/en/product"><button id="fetch">读取网址</button><button id="upload">打开 HTML 文件</button><input id="file" hidden type="file" accept=".html,.htm,.txt"></div>
+<p class="hint">只检查你有权查看的页面。浏览器受跨域限制时，粘贴网页源代码或打开本地文件。仅读取静态 HTML，不运行页面脚本。</p>
+<textarea id="source" aria-label="HTML 源码" rows="5" placeholder="粘贴 HTML 源码"></textarea>
+<div class="actions"><button class="primary" id="run">检测上方源码</button><button id="example">载入虚构样例</button><button id="export">下载检测报告 ↓</button></div>
+<p id="count" role="status"></p>
+<div id="results"></div>
+<footer><span>网址检查仅向指定网址发请求。结果不代表收录或推荐。</span><a href="https://blog.hequbing.com/post?slug=shenzhen-manufacturing-geo-quote&utm_source=github&utm_medium=referral&utm_campaign=export-geo-checker&utm_content=consult#contact" target="_blank" rel="noopener">联系贺去病 · GEO 快查 ↗</a></footer></main>
+<script>
+'use strict';
+// Bounded static-source checks, no DOM insertion, script execution or secondary fetches.
+const LIMIT=2*1024*1024;
+function attr(tag,name){
+  const rx=/\s([:\w-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+))/g;
+  for(const item of tag.matchAll(rx))if(item[1].toLowerCase()===name)return (item[2]??item[3]??item[4]).trim();
+  return '';
+}
+function plain(html) {
+  return html.replace(/<[^<>]*>/g,' ').replace(/&nbsp;|&#160;/gi,' ').replace(/&amp;/gi,'&').replace(/\s+/g,' ').trim();
+}
+function hasProduct(node){
+  if(!node||typeof node!=='object')return false;
+  if(Array.isArray(node))return node.some(hasProduct);
+  return [node['@type']].flat().includes('Product')||hasProduct(node['@graph'])||hasProduct(node.mainEntity);
+}
+function audit(input,headers={}) {
+  if(typeof input!=='string'||input.length>LIMIT)throw Error('请使用不超过 2 MiB 的 HTML。');
+  const source=input.replace(/<!--[\s\S]*?-->/g,'');
+  let broken=0,product=false;
+  const clean=source.replace(/<(script|style|template|noscript)\b([^<>]*)>([\s\S]*?)<\/\1\s*>/gi,(_,tag,attrs,body)=>{
+    if(tag.toLowerCase()==='script'&&attr(' '+attrs,'type').toLowerCase()==='application/ld+json'){
+      try{if(hasProduct(JSON.parse(body)))product=true;}catch{broken++;}
+    }
+    return ' ';
+  });
+  const tags=name=>Array.from(clean.matchAll(new RegExp('<'+name+'\\b[^<>]*>','gi')),m=>m[0]);
+  const title=plain(clean.match(/<title\b[^<>]*>([\s\S]*?)<\/title\s*>/i)?.[1]||'');
+  const body=plain(clean.replace(/<head\b[^<>]*>[\s\S]*?<\/head\s*>/i,' '));
+  if(!/<(?:html|title|body|main|h1|article|p|div)\b/i.test(clean)||(!body&&!title))throw Error('未读到可分析的 HTML，请检查来源。');
+  const metas=tags('meta'), links=tags('link');
+  const meta=name=>metas.filter(t=>name.test(attr(t,'name'))).map(t=>attr(t,'content')).join(' ').trim();
+  const robots=[meta(/^(robots|googlebot)$/i),headers.robots||''].join(' ').trim();
+  const absolute=u=>{try{return ['http:','https:'].includes(new URL(u).protocol);}catch{return false;}};
+  const canon=links.filter(t=>attr(t,'rel').toLowerCase().split(/\s+/).includes('canonical')).map(t=>attr(t,'href'));
+  const langs=links.filter(t=>/\balternate\b/i.test(attr(t,'rel'))&&attr(t,'hreflang')&&absolute(attr(t,'href'))).map(t=>attr(t,'hreflang'));
+  const h1=Array.from(clean.matchAll(/<h1\b[^<>]*>([\s\S]*?)<\/h1\s*>/gi),m=>plain(m[1]));
+  const rows=[];
+  const add=(label,hit,proof,tip,missing='复核')=>rows.push({label,state:hit?'发现':missing,proof:(proof||'未在静态源码中找到').slice(0,140),tip});
+  add('页面标题',title,title,'写出产品、用途和目标买家。');
+  add('主标题',h1.length===1&&h1[0],h1.join(' / '),'检查标题层次和实际产品是否对应。');
+  const desc=meta(/^description$/i);
+  add('搜索摘要',desc,desc,'给采购一个继续阅读的具体理由。');
+  const language=attr(tags('html')[0]||'','lang');
+  add('页面语言',language,language,'检查声明是否与正文语言相符。');
+  add('规范地址',canon.length===1&&absolute(canon[0]),canon.join(' / '),'核对 canonical 指向的实际产品，优先完整网址。');
+  add('多语版本',langs.length>0,langs.join(', '),'只在有不同语言或地区版本时检查双向关联。','按需');
+  const blocked=/\b(noindex|none)\b/i.test(robots);
+  add('索引限制',false,robots||'未见显式限制，收录状态未知','复查 robots 指令的适用对象、响应头和站长平台。',blocked?'限制':'未知');
+  add('产品结构化数据',product&&!broken,(product?'Product ':'')+(broken?'无法解析的 JSON-LD 块 '+broken:''),'仅核对 JSON-LD 线索，字段、价格和可见正文仍需逐项核实。','按需');
+  function signal(label,re,tip){
+    const m=re.exec(body);
+    add(label,m,m&&body.slice(Math.max(0,m.index-18),m.index+m[0].length+34),tip);
+  }
+  signal('起订量',/(?:\bmoq\b|minimum order(?: quantity)?|起订量)[^\d.。]{0,24}\d[\d,]*/i,'说明每个规格的最小数量、单位和打样例外。');
+  signal('交期与单位',/(?:lead time|dispatch|ship(?:ping)?|交期|寄出)[^。.!?]{0,45}?\d+\s*(?:(?:working|business|calendar)\s*)?(?:days?|weeks?|个?工作日|天|周)/i,'写清起算点、工作日或自然日、寄出或到货。');
+  signal('首件与打样',/\b(?:samples?|prototype|first article)\b|首件|打样/i,'列出首件费用、确认规则和余量安排。');
+  signal('规格与公差',/(?:±\s*)?\d+(?:\.\d+)?\s*(?:mm\b|cm\b|毫米|μm\b|英寸)/i,'为关键尺寸标注单位、允许偏差和图纸版次。');
+  signal('检验资料',/inspection report|test report|dimensional report|检测报告|检验报告|尺寸报告/i,'说明可提供的报告种类与交付时间。');
+  const contact=tags('a').map(t=>attr(t,'href')).find(u=>/^(?:mailto:|tel:).+|contact|inquiry|request[-_]?quote/i.test(u)&&!/^(javascript|data):/i.test(u));
+  add('询价入口',contact||tags('form').length,contact||(tags('form').length?'表单，需实测提交':''),'实际点击一次，核对收件人和询价必填项。');
+  return {title:title.slice(0,160),text_length:body.length,rows};
+}
+function report(result){
+  return [result.title||'未命名页面','静态正文字符数 '+result.text_length,'发现表示存在文本或标签，需人工确认。',...result.rows.map(r=>[r.label,r.state,r.proof,r.tip].join(' | '))].join('\n');
+}
+if(typeof module!=='undefined')module.exports={audit,report,LIMIT};
+
+const data={"example":"\u003c!doctype html>\u003chtml lang=\"en\">\u003chead>\n\u003ctitle>Custom aluminum enclosures | Sample factory\u003c/title>\n\u003cmeta name=\"description\" content=\"Prototype and small batch enclosures.\">\n\u003clink rel=\"canonical\" href=\"https://example.com/en/enclosure\">\n\u003cscript type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"Product\",\"name\":\"Aluminum enclosure\"}\u003c/script>\n\u003c/head>\u003cbody>\u003ch1>Custom aluminum enclosure\u003c/h1>\n\u003cp>MOQ: 50 units. Panel thickness: 1.5 mm. We offer first article samples.\u003c/p>\n\u003cp>Fast delivery. Ask us about inspection.\u003c/p>\n\u003ca href=\"mailto:rfq@example.com\">Request a quote\u003c/a>\u003c/body>\u003c/html>\n"};
+function el(tag,text){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e;}
+const $=id=>document.getElementById(id);
+function save(name,text){
+  const a=el('a');a.download=name;
+  a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+$('upload').onclick=()=>$('file').click();
+const source=$('source');
+let current,revision=0,originLabel='虚构样例';
+function clearReport(note='内容已改动，请重新检测。'){
+  revision++; current=null;$('results').replaceChildren();$('count').textContent=note;$('export').disabled=true;
+}
+function inspect(){
+  clearReport();
+  try{
+    current=audit(source.value);
+    const hits=current.rows.filter(r=>r.state==='发现').length;
+    $('count').textContent=originLabel+' · '+current.rows.length+' 项检查 · '+hits+' 项发现线索 · 其余请按场景复核';
+    $('export').disabled=false;
+    for(const row of current.rows){
+      const item=el('article'),heading=el('h2',row.label),tag=el('span',row.state);
+      tag.className=row.state==='发现'?'ok':'warn';heading.append(tag);
+      item.append(heading,el('p',row.proof),el('b',row.tip));$('results').append(item);
+    }
+  }catch(e){clearReport(e.message);}
+}
+$('run').onclick=inspect;
+$('example').onclick=()=>{$('url').value='';originLabel='虚构样例';source.value=data.example;inspect();};
+source.oninput=()=>{$('url').value='';originLabel='手动输入';clearReport();};
+$('file').onchange=async e=>{
+  const file=e.target.files[0]; if(!file)return;
+  clearReport('正在读取文件…');source.value='';e.target.value='';
+  const now=revision;
+  if(file.size>LIMIT)return clearReport('文件超过 2 MiB。');
+  try{const html=await file.text();if(now!==revision)return;$('url').value='';originLabel='本地文件';source.value=html;inspect();}
+  catch{if(now===revision)clearReport('读取失败，请重新选择。');}
+};
+$('url').oninput=()=>{if(originLabel==='虚构样例')source.value='';clearReport('点击读取网址。下方检测按钮只分析文本框里的源码。');};
+$('fetch').onclick=async()=>{
+  clearReport('正在读取网址…');source.value='';
+  const now=revision;
+  try{
+    const u=new URL($('url').value);
+    if(!/^https?:$/.test(u.protocol)||u.username||u.password)throw Error();
+    const response=await fetch(u,{signal:AbortSignal.timeout(12000),referrerPolicy:'no-referrer',credentials:'omit',redirect:'error'});
+    if(now!==revision)return;
+    if(!response.ok)return clearReport('HTTP '+response.status+'，未获得可分析的页面。');
+    if(!/text\/html|application\/xhtml/i.test(response.headers.get('content-type')||''))return clearReport('响应不是 HTML。');
+    const reader=response.body.getReader(), decoder=new TextDecoder();
+    let size=0,html='';
+    for(;;){
+      const {value,done}=await reader.read();
+      if(now!==revision){reader.cancel();return;}
+      if(done)break;
+      size+=value.length;
+      if(size>LIMIT){reader.cancel();return clearReport('页面超过 2 MiB。');}
+      html+=decoder.decode(value,{stream:true});
+    }
+    originLabel=u.hostname;source.value=html+decoder.decode();inspect();
+  }catch{if(now===revision)clearReport('浏览器无法读取。请检查网址、跨域限制或重定向，改用最终网址、上传 HTML 或运行 CLI。');}
+};
+$('export').onclick=()=>{if(current)save('geo-audit.txt',originLabel+'\n'+report(current));};
+$('example').click();
+</script>
+</html>
